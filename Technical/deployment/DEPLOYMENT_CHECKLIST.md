@@ -35,7 +35,7 @@
 1. **Push to GitHub**
 
    ```bash
-   cd <local-path>
+   cd 
    git add .
    git commit -m "Foodberg deployment ready"
    git push origin main
@@ -134,7 +134,7 @@ Foodberg/
 
 ## API Keys Reference
 
-Located in `<local-path>`:
+Located in `
 
 | Service | Key | Source |
 |---------|-----|--------|

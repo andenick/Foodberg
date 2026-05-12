@@ -8,7 +8,7 @@ Run Druck standards validation on this project.
 
 Execute:
 ```bash
-python <local-path> .
+python -m pytest tests/ -v
 ```
 
 This checks:
