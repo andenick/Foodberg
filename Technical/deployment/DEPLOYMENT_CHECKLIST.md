@@ -53,7 +53,7 @@
 
    ```
    FRED_API_KEY=***REMOVED***
-   BLS_API_KEY=44ebd49f0bc54feb83b2e452e6b123b2
+   BLS_API_KEY=***REMOVED***
    USDA_API_KEY=***REMOVED***
    CORS_ORIGINS=https://foodberg.org,https://www.foodberg.org
    ENV=production
@@ -139,9 +139,9 @@ Located in `
 | Service | Key | Source |
 |---------|-----|--------|
 | FRED | `***REMOVED***` | `[2025.09.28] api_keys.json` |
-| BLS | `44ebd49f0bc54feb83b2e452e6b123b2` | `[2025.09.28] api_keys.json` |
+| BLS | `***REMOVED***` | `[2025.09.28] api_keys.json` |
 | USDA NASS | `***REMOVED***` | `usda_nass.json` |
-| BEA | `857E9ADD-656E-43ED-9598-4EA83299418F` | `[2025.09.28] api_keys.json` |
+| BEA | `***REMOVED***` | `[2025.09.28] api_keys.json` |
 
 ---
 
