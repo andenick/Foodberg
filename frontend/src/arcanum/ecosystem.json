@@ -30,6 +30,8 @@
       "tagline": "Global food & commodity price explorer, drawing on USDA WASDE, FAO, and World Bank sources.",
       "cdf": {
         "provisional": false,
+        "tool_first": true,
+        "tool_first_data_page": "/data",
         "data": {
           "href": "/downloads/foodberg-data.zip",
           "kind": "bundle",
@@ -49,8 +51,8 @@
           "license": "MIT"
         },
         "outputs": {
-          "href": "/explore",
-          "label": "Explore"
+          "href": "/",
+          "label": "Prices — ingredient history in kitchen units"
         },
         "site_repo": "https://github.com/andenick/Foodberg",
         "citation": "Anderson, N. (2026). Foodberg. https://foodberg.org.",
@@ -58,24 +60,28 @@
       },
       "pages": [
         {
-          "label": "Explore",
-          "path": "/explore"
+          "label": "Prices",
+          "path": "/"
         },
         {
-          "label": "Wholesale",
-          "path": "/wholesale"
+          "label": "History",
+          "path": "/trends"
         },
         {
-          "label": "Supply & Demand",
-          "path": "/supply-demand"
+          "label": "Compare",
+          "path": "/compare"
         },
         {
-          "label": "Downloads",
-          "path": "/downloads"
+          "label": "Seasons",
+          "path": "/seasons"
         },
         {
-          "label": "Data Sources",
+          "label": "Sources",
           "path": "/sources"
+        },
+        {
+          "label": "Data & Code",
+          "path": "/data"
         }
       ]
     },
