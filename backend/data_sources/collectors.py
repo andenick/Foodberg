@@ -1,6 +1,6 @@
 """
 Foodberg Data Collectors
-Independent data fetching from APIs - not dependent on Robin
+Independent data fetching from APIs - not dependent on the data store
 
 Each collector fetches from original source APIs and stores in Foodberg's database.
 """

@@ -1,11 +1,11 @@
-# Carson Site Note — Foodberg build-out backlog (2026-06-19)
+# Site Note — Foodberg build-out backlog (2026-06-19)
 
-Captured from the user's website walkthrough during the Carson "site sharpening" initiative.
+Captured from the user's website walkthrough during the site-sharpening initiative.
 A **note, not a build order** — the pipeline/data work below is deferred; only the site-level DNA
 fixes are near-term.
 
 ## Site status (foodberg.org, React)
-Front page is good (quotes, Food Price Index, long history). Near-term site fixes (tracked as Carson
+Front page is good (quotes, Food Price Index, long history). Near-term site fixes (tracked as
 `P5-foodberg`): add a **reindex control** (reindex indices to a common base year — button left of the
 Download CSV; optionally normalize to US CPI), ensure every graph has the **top-right Download CSV**
 (Historical Trends / commodities are missing it), and **drop any series with only one year of data**
@@ -26,5 +26,5 @@ from the Price Explorer.
 - No fabricated/placeholder values — if pre-2015 data can't be sourced, mark unavailable, don't invent.
 - Downloads CSV + Parquet only (no JSON).
 
-Related: master walkthrough plan Part C2 + Part D; Carson standards under
-the maintainer's private standards tree.
+Related: master walkthrough plan Part C2 + Part D; site standards held in the
+maintainer's private standards tree.

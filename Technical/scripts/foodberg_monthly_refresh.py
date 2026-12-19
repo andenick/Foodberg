@@ -4,7 +4,7 @@ foodberg_monthly_refresh.py — thin orchestrator for the monthly Foodberg refre
 
 Steps:
   1. Read/write REFRESH_STATE.json (resume point)
-  2. Refresh Robin stores (Pink Sheet scrape, BLS AP, BLS monthly series
+  2. Refresh the data stores (Pink Sheet scrape, BLS AP, BLS monthly series
      [Census-region AP + WPU01130217 + CUUR0000SEFV01/02], FAOSTAT HEAD-check,
      PS&D re-mirror, NASS drift check)
   3. Snapshot project DB
@@ -42,8 +42,8 @@ from typing import Any
 # without hardcoding any machine-specific location in the published source.
 PROJ = Path(os.environ.get("FOODBERG_PROJECT_ROOT", Path(__file__).resolve().parents[2]))
 STORE_ROOT = Path(os.environ.get("FOODBERG_STORE_ROOT", PROJ / "Inputs" / "stores"))
-ROBIN = STORE_ROOT
-ROBIN_DATA = STORE_ROOT / "DATA"
+STORE_DIR = STORE_ROOT
+STORE_DATA = STORE_ROOT / "DATA"
 DEPLOY_ARTIFACT = Path(
     os.environ.get("FOODBERG_DEPLOY_DB", PROJ / "deploy" / "backend" / "data" / "foodberg.db")
 )
@@ -53,7 +53,7 @@ DB_PATH = PROJ / "backend" / "data" / "foodberg.db"
 BACKUP_DIR = PROJ / "backend" / "data" / "backups"
 REBAKE_SCRIPT = PROJ / "backend" / "database" / "rebake_history.py"
 PSD_SCRIPT = PROJ / "Technical" / "data_processors" / "process_psd_wasde.py"
-BLS_SCRIPT = ROBIN / "API_MODULES" / "BLS" / "refresh_ap_via_fred_20260718.py"
+BLS_SCRIPT = STORE_DIR / "API_MODULES" / "BLS" / "refresh_ap_via_fred_20260718.py"
 BLS_MONTHLY_SCRIPT = PROJ / "Technical" / "scripts" / "ingest_bls_monthly_series.py"
 
 NOW_ISO = datetime.datetime.now().isoformat(sep=" ", timespec="seconds")
@@ -123,7 +123,7 @@ def step_read_state() -> dict[str, Any]:
     return state
 
 
-# ── step 1: refresh Robin stores ──────────────────────────────────────────
+# ── step 1: refresh the data stores ──────────────────────────────────────────
 
 def step_pink_sheet(dry: bool = False) -> str:
     """Scrape current Pink Sheet XLSX from World Bank commodity-markets page."""
@@ -132,7 +132,7 @@ def step_pink_sheet(dry: bool = False) -> str:
     # Documented pattern (from 2026-07-18 run):
     #   Browse worldbank.org/en/research/commodity-markets
     #   Locate CMO-Historical-Data-Monthly.xlsx link
-    #   Download to ROBIN_DATA/WORLD_BANK_PINKSHEET/CMO-Historical-Data-Monthly_YYYY-MM.xlsx
+    #   Download to STORE_DATA/WORLD_BANK_PINKSHEET/CMO-Historical-Data-Monthly_YYYY-MM.xlsx
     #   Rename current symlink/copy to new file
     if dry:
         log("  [dry-run] would scrape worldbank.org/.../commodity-markets")
@@ -146,7 +146,7 @@ def step_pink_sheet(dry: bool = False) -> str:
 def step_bls_ap(dry: bool = False) -> str:
     """Run BLS AP refresh via FRED mirror (keyless, ~1 min)."""
     log("BLS AP: running refresh_ap_via_fred_20260718.py …")
-    BLS_DIR = ROBIN / "API_MODULES" / "BLS"
+    BLS_DIR = STORE_DIR / "API_MODULES" / "BLS"
     result = run(["python", str(BLS_SCRIPT), "fetch"], cwd=BLS_DIR, dry=dry)
     if result.returncode != 0 and not dry:
         log(f"  FETCH FAILED: {result.stderr[-500:]}")
@@ -166,7 +166,7 @@ def step_bls_ap(dry: bool = False) -> str:
 
 def step_bls_monthly_series(dry: bool = False) -> str:
     """
-    Refresh the monthly BLS series that Robin's AP refresher does not cover, and
+    Refresh the monthly BLS series that the data store's AP refresher does not cover, and
     restore the extended provenance on the four Census-region AP artifacts.
 
     Must run AFTER step_bls_ap: `refresh_ap_via_fred_20260718.py promote`
@@ -227,7 +227,7 @@ def step_psd(dry: bool = False) -> str:
 def step_nass(dry: bool = False) -> str:
     """Check NASS load_time drift; skip if no new annual vintages."""
     log("NASS: checking load_time drift (~2.5h collector, annual cadence) …")
-    nass_collector = ROBIN / "API_MODULES" / "USDA_NASS" / "nass_collector_historical.py"
+    nass_collector = STORE_DIR / "API_MODULES" / "USDA_NASS" / "nass_collector_historical.py"
     if dry:
         log(f"  [dry-run] would check {nass_collector} drift + run if warranted")
         return "[dry-run] NASS skipped"
@@ -242,7 +242,7 @@ def step_nass(dry: bool = False) -> str:
 
 
 def step_refresh_stores(state: dict[str, Any], dry: bool = False) -> dict[str, str]:
-    """Run all Robin store refreshes, returning per-source status dict."""
+    """Run all the data store refreshes, returning per-source status dict."""
     check_disk()
     results: dict[str, str] = {}
     results["pink_sheet"] = step_pink_sheet(dry)
@@ -396,7 +396,7 @@ def main() -> None:
 
     state = step_read_state()
 
-    # 1. Robin stores
+    # 1. the data stores
     sources = step_refresh_stores(state, dry)
     state["last_sources"] = sources
 

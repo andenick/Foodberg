@@ -1,6 +1,6 @@
 """
 Database Importers for Foodberg
-Import data from Robin's data store into Foodberg's SQLite database.
+Import data from the data store into Foodberg's SQLite database.
 
 This module provides importers for:
 - WASDE agricultural data
@@ -35,12 +35,12 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
 
-class RobinDataImporter:
+class StoreDataImporter:
     """
-    Import data from Robin's data store into Foodberg's database.
+    Import data from the data store into Foodberg's database.
     """
 
-    ROBIN_BASE = Path(os.environ.get("ROBIN_DATA_DIR", "Inputs/robin"))
+    STORE_BASE = Path(os.environ.get("DATA_STORE_DIR", "Inputs/data_store"))
 
     def __init__(self, db_path: Optional[str] = None):
         """Initialize the importer with database connection."""
@@ -55,14 +55,14 @@ class RobinDataImporter:
 
         self.Session = sessionmaker(bind=self.engine)
 
-        # Robin data paths
+        # The data store data paths
         self.paths = {
-            "wasde": self.ROBIN_BASE / "DATA" / "USDA_WASDE",
-            "fred": self.ROBIN_BASE / "DATA" / "FRED" / "fred_data",
-            "bls": self.ROBIN_BASE / "DATA" / "BLS",
-            "fao": self.ROBIN_BASE / "DATA" / "FAO",
-            "worldbank": self.ROBIN_BASE / "DATA" / "WorldBank" / "WDI_CSV",
-            "imf": self.ROBIN_BASE / "DATA" / "IMF",
+            "wasde": self.STORE_BASE / "DATA" / "USDA_WASDE",
+            "fred": self.STORE_BASE / "DATA" / "FRED" / "fred_data",
+            "bls": self.STORE_BASE / "DATA" / "BLS",
+            "fao": self.STORE_BASE / "DATA" / "FAO",
+            "worldbank": self.STORE_BASE / "DATA" / "WorldBank" / "WDI_CSV",
+            "imf": self.STORE_BASE / "DATA" / "IMF",
         }
 
     def _update_sync_status(
@@ -94,7 +94,7 @@ class RobinDataImporter:
 
     def import_wasde(self, commodities: List[str] = None) -> Dict[str, int]:
         """
-        Import WASDE data from Robin into Foodberg database.
+        Import WASDE data from the data store into Foodberg database.
 
         Args:
             commodities: List of commodities to import (None = all available)
@@ -654,7 +654,7 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(
-        description="Import Robin data into Foodberg database"
+        description="Import the data store data into Foodberg database"
     )
     parser.add_argument(
         "--sources",
@@ -667,7 +667,7 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
 
-    importer = RobinDataImporter()
+    importer = StoreDataImporter()
 
     if args.status:
         print("\n" + "=" * 60)

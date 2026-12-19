@@ -1,6 +1,6 @@
 """
 FRED Economic Data Importer
-Loads FRED data from Robin's SQLite database into Foodberg database
+Loads FRED data from the data store's SQLite database into Foodberg database
 """
 
 import sqlite3
@@ -17,10 +17,10 @@ logger = logging.getLogger(__name__)
 
 class FREDImporter:
     """
-    Import FRED data from Robin's SQLite database
+    Import FRED data from the data store's SQLite database
 
     Handles:
-    - Reading from Robin's fred_data.db
+    - Reading from the data store's fred_data.db
     - Mapping FRED series to EconomicIndicator records
     - Bulk insert with progress tracking
 
@@ -54,25 +54,25 @@ class FREDImporter:
         "DCOILBRENTEU": "Energy",
     }
 
-    def __init__(self, robin_data_path: Optional[str] = None):
+    def __init__(self, store_data_path: Optional[str] = None):
         """
         Initialize FRED importer
 
         Args:
-            robin_data_path: Path to Robin's FRED database.
-                            Defaults to Inputs/robin/DATA/FRED/fred_data/fred_data.db
+            store_data_path: Path to the data store's FRED database.
+                            Defaults to Inputs/data_store/DATA/FRED/fred_data/fred_data.db
         """
-        if robin_data_path is None:
-            robin_data_path = (
-                os.environ.get("ROBIN_DATA_DIR", "Inputs/robin") + "/DATA/FRED/fred_data/fred_data.db"
+        if store_data_path is None:
+            store_data_path = (
+                os.environ.get("DATA_STORE_DIR", "Inputs/data_store") + "/DATA/FRED/fred_data/fred_data.db"
             )
 
-        self.robin_db_path = Path(robin_data_path)
-        if not self.robin_db_path.exists():
-            raise FileNotFoundError(f"Robin FRED database not found: {robin_data_path}")
+        self.store_db_path = Path(store_data_path)
+        if not self.store_db_path.exists():
+            raise FileNotFoundError(f"data-store FRED database not found: {store_data_path}")
 
         self.db_manager = None
-        logger.info(f"FRED Importer initialized: {robin_data_path}")
+        logger.info(f"FRED Importer initialized: {store_data_path}")
 
     def set_database_manager(self, db_manager: DatabaseManager):
         """Set the database manager to use for imports"""
@@ -94,7 +94,7 @@ class FREDImporter:
             )
 
         stats = {
-            "source": str(self.robin_db_path.name),
+            "source": str(self.store_db_path.name),
             "total_records": 0,
             "imported": 0,
             "skipped": 0,
@@ -104,16 +104,16 @@ class FREDImporter:
 
         print(f"\n{'='*80}")
         print(f"FRED ECONOMIC DATA IMPORT")
-        print(f"Source: {self.robin_db_path.name}")
+        print(f"Source: {self.store_db_path.name}")
         print(f"{'='*80}\n")
 
         try:
-            # Connect to Robin's FRED database
-            robin_conn = sqlite3.connect(str(self.robin_db_path))
-            robin_cursor = robin_conn.cursor()
+            # Connect to the data store's FRED database
+            store_conn = sqlite3.connect(str(self.store_db_path))
+            store_cursor = store_conn.cursor()
 
             # Get all series with their metadata
-            robin_cursor.execute(
+            store_cursor.execute(
                 """
                 SELECT series_id, title, frequency, units
                 FROM fred_series
@@ -121,13 +121,13 @@ class FREDImporter:
             )
             series_info = {
                 row[0]: {"title": row[1], "frequency": row[2], "units": row[3]}
-                for row in robin_cursor.fetchall()
+                for row in store_cursor.fetchall()
             }
 
             print(f"Found {len(series_info)} series")
 
             # Get all observations
-            robin_cursor.execute(
+            store_cursor.execute(
                 """
                 SELECT series_id, date, value
                 FROM fred_observations
@@ -136,7 +136,7 @@ class FREDImporter:
             )
 
             batch = []
-            for row in robin_cursor.fetchall():
+            for row in store_cursor.fetchall():
                 series_id, date_str, value = row
 
                 # Get series metadata
@@ -165,7 +165,7 @@ class FREDImporter:
                 stats["imported"] += result["inserted"]
                 stats["skipped"] += result["skipped"]
 
-            robin_conn.close()
+            store_conn.close()
 
             # Print series summary
             print("\nSeries breakdown:")

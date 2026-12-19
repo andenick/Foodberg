@@ -389,5 +389,5 @@ This will fetch the latest 10 years of monthly data for all configured series.
 
 **Integration Status**: ✅ Complete
 **Data Source**: Federal Reserve Economic Data (FRED)
-**API Key**: Loaded from Robin's api_keys.json
+**API Key**: Loaded from the data store's api_keys.json
 **Update Frequency**: Monthly (manual import)

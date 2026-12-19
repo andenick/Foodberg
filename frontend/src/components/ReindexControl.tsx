@@ -1,4 +1,4 @@
-/* ReindexControl + reindex transform — Carson Universal Graph Contract.
+/* ReindexControl + reindex transform — Universal Graph Contract.
 
    Client-side reindexing for index/comparable charts: pick a base year and every
    displayed series is rescaled so it equals 100 at that year

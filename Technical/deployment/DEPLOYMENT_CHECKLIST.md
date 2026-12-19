@@ -14,7 +14,7 @@
 ### Backend Ready
 
 - [x] FastAPI application with health check endpoint
-- [x] Standalone data collectors (not dependent on Robin)
+- [x] Standalone data collectors (not dependent on the data store)
 - [x] Database management utilities (backup, export, stats)
 - [x] Production startup script (`start.py`)
 - [x] Render deployment config (`render.yaml`)

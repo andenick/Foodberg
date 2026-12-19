@@ -1,6 +1,6 @@
 """
 FAO Food Price Index Importer
-Loads FAO data from Robin's JSON files into SQLite database GlobalPrice table
+Loads FAO data from the data store's JSON files into SQLite database GlobalPrice table
 """
 
 import json
@@ -17,7 +17,7 @@ logger = logging.getLogger(__name__)
 
 class FAOImporter:
     """
-    Import FAO Food Price Index data from Robin's JSON files
+    Import FAO Food Price Index data from the data store's JSON files
 
     Handles:
     - Parsing FAO Food Price Index JSON
@@ -33,25 +33,25 @@ class FAOImporter:
     - Sugar
     """
 
-    def __init__(self, robin_data_path: Optional[str] = None):
+    def __init__(self, store_data_path: Optional[str] = None):
         """
         Initialize FAO importer
 
         Args:
-            robin_data_path: Path to Robin's FAO data directory.
-                            Defaults to Inputs/robin/DATA/FAO/
+            store_data_path: Path to the data store's FAO data directory.
+                            Defaults to Inputs/data_store/DATA/FAO/
         """
-        if robin_data_path is None:
-            robin_data_path = os.environ.get("ROBIN_DATA_DIR", "Inputs/robin") + "/DATA/FAO"
+        if store_data_path is None:
+            store_data_path = os.environ.get("DATA_STORE_DIR", "Inputs/data_store") + "/DATA/FAO"
 
-        self.robin_data_path = Path(robin_data_path)
-        if not self.robin_data_path.exists():
+        self.store_data_path = Path(store_data_path)
+        if not self.store_data_path.exists():
             raise FileNotFoundError(
-                f"Robin FAO data directory not found: {robin_data_path}"
+                f"data-store FAO data directory not found: {store_data_path}"
             )
 
         self.db_manager = None
-        logger.info(f"FAO Importer initialized: {robin_data_path}")
+        logger.info(f"FAO Importer initialized: {store_data_path}")
 
     def set_database_manager(self, db_manager: DatabaseManager):
         """Set the database manager to use for imports"""
@@ -59,10 +59,10 @@ class FAOImporter:
 
     def find_latest_json(self) -> Path:
         """Find the most recent FAO JSON file"""
-        json_files = list(self.robin_data_path.glob("fao_food_price_index_*.json"))
+        json_files = list(self.store_data_path.glob("fao_food_price_index_*.json"))
         if not json_files:
             raise FileNotFoundError(
-                f"No FAO JSON files found in {self.robin_data_path}"
+                f"No FAO JSON files found in {self.store_data_path}"
             )
 
         # Sort by date in filename and get latest

@@ -83,13 +83,13 @@ DEFAULT_OUT = PROJECT / "Technical" / "REALITY_AUDIT.json"
 
 NOT_CAPTURED = "NOT CAPTURED"
 
-# Robin's canonical BLS Average Price store. Each ap_fred_*.json carries the
+# The data store's canonical BLS Average Price store. Each ap_fred_*.json carries the
 # publisher series id, unit, area, licence and retrieved_at - the only place
 # in the pipeline where BLS AP provenance survives, because retail_prices has
 # no series_id column.
-_robin_env = (os.environ.get("ROBIN_DATA_PATH") or os.environ.get("ROBIN_DATA_DIR") or "").strip()
-ROBIN = Path(_robin_env) if _robin_env else Path("robin_data")
-BLS_AP_DIR = ROBIN / "BLS_AP"
+_store_env = (os.environ.get("DATA_STORE_PATH") or os.environ.get("DATA_STORE_DIR") or "").strip()
+STORE_DIR = Path(_store_env) if _store_env else Path("store_data")
+BLS_AP_DIR = STORE_DIR / "BLS_AP"
 
 
 # --------------------------------------------------------------------------
@@ -320,11 +320,11 @@ class Series:
 
 
 # --------------------------------------------------------------------------
-# Provenance sidecar: Robin's BLS AP store
+# Provenance sidecar: the data store's BLS AP store
 # --------------------------------------------------------------------------
 
 def load_bls_ap_provenance() -> Dict[str, Dict[str, Any]]:
-    """Map BLS AP item_name -> full provenance record from Robin's store."""
+    """Map BLS AP item_name -> full provenance record from the data store's store."""
     out: Dict[str, Dict[str, Any]] = {}
     if not BLS_AP_DIR.is_dir():
         return out

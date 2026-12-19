@@ -704,7 +704,7 @@ CORS_ORIGINS=https://yourdomain.com,https://www.yourdomain.com
 ### Issue: Import Script Fails
 
 ```bash
-# Check Robin data directory exists
+# Check the data store data directory exists
 ls -la 
 
 # Check API keys

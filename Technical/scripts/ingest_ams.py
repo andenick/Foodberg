@@ -3,7 +3,7 @@
 
 Loads the MARS API v3.1 "Report Details" line items for every ACTIVE terminal
 market into ``ams_wholesale_prices`` in ``backend/data/foodberg.db``, then
-records the run in ``data_source_sync`` and refreshes the Carson cadence
+records the run in ``data_source_sync`` and refreshes the cadence
 registry — all in one run, so the registry can never drift from the data it
 describes (the S8 staleness defect).
 
@@ -567,7 +567,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--delay", type=float, default=0.2,
                     help="minimum seconds between API requests")
     ap.add_argument("--no-cadence", action="store_true",
-                    help="skip the Carson cadence-registry update")
+                    help="skip the cadence-registry update")
     ap.add_argument("--cadence-only", action="store_true",
                     help="re-derive the cadence entry from the database without "
                          "fetching (use after a multi-batch load)")

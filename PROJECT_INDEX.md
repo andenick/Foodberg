@@ -41,7 +41,7 @@ Foodberg/
     database/           # SQLAlchemy models, importers, manager
     indices/            # Composite index computation
     data/               # SQLite database (foodberg.db)
-    data_sources/       # API clients (FRED, FAO, World Bank, USDA, Robin)
+    data_sources/       # API clients (FRED, FAO, World Bank, USDA, the data store)
     config/             # API key configuration
   frontend/             # React app (TypeScript) — canonical source
     src/pages/          # 9 pages
@@ -226,7 +226,7 @@ USDA_NASS_API_KEY=your_key
 2. **USDA PSD not surfaced** — 192 MB CSV in the collector stores; supply/demand data acquired but not baked into the DB and not visible in the UI (`/supply-demand` page is a placeholder).
 3. **Pink Sheet URL drift** — World Bank occasionally changes the xlsx URL; re-acquire before next rebake if local store is empty.
 4. **`market_prices` table empty** — USDA Market News terminal prices not imported. Live API calls require `USDA_API_KEY`.
-5. **Project-local backend can lag production** — verify behavior against the Carson deploy tree before editing backend claims.
+5. **Project-local backend can lag production** — verify behavior against the deploy tree before editing backend claims.
 6. **Document integration incomplete** — 895 Hopper-read documents are in `Knowledge_Base/` and
    KBIP catalogs exist, but `/kb-integrate-pipeline` and `robert-db-build` remain pending.
 

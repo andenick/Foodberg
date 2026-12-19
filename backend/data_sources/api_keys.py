@@ -16,7 +16,7 @@ def load_api_keys() -> dict:
     Priority:
     1. Environment variables (for production/deployment)
     2. Local config file (for development)
-    3. Robin's ADMIN folder (fallback reference - not recommended for production)
+    3. the data store's ADMIN folder (fallback reference - not recommended for production)
     """
     keys = {
         "fred": os.getenv("FRED_API_KEY"),

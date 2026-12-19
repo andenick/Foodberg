@@ -8,7 +8,6 @@
     "alpha_vantage": "",
     "instructions": {
         "development": "Fill in the keys above for local development",
-        "production": "Set environment variables: FRED_API_KEY, BLS_API_KEY, USDA_AMS_API_KEY, BEA_API_KEY",
-        "robin_reference": "Keys can be found in "
+        "production": "Set environment variables: FRED_API_KEY, BLS_API_KEY, USDA_AMS_API_KEY, BEA_API_KEY"
     }
 }

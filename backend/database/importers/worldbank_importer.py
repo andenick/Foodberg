@@ -1,6 +1,6 @@
 """
 World Bank WDI Importer
-Loads World Bank agricultural indicators from Robin's WDI CSV files
+Loads World Bank agricultural indicators from the data store's WDI CSV files
 """
 
 import csv
@@ -32,13 +32,13 @@ TARGET_COUNTRIES = {"USA", "WLD", "EUU", "CHN", "IND", "BRA", "ARG", "AUS", "CAN
 
 
 class WorldBankImporter:
-    def __init__(self, robin_data_path: Optional[str] = None):
-        if robin_data_path is None:
-            robin_data_path = os.environ.get("ROBIN_DATA_DIR", "Inputs/robin") + "/DATA/WorldBank/WDI_CSV"
+    def __init__(self, store_data_path: Optional[str] = None):
+        if store_data_path is None:
+            store_data_path = os.environ.get("DATA_STORE_DIR", "Inputs/data_store") + "/DATA/WorldBank/WDI_CSV"
 
-        self.robin_data_path = Path(robin_data_path)
-        if not self.robin_data_path.exists():
-            raise FileNotFoundError(f"Robin World Bank data not found: {robin_data_path}")
+        self.store_data_path = Path(store_data_path)
+        if not self.store_data_path.exists():
+            raise FileNotFoundError(f"data-store World Bank data not found: {store_data_path}")
 
         self.db_manager = None
 
@@ -46,9 +46,9 @@ class WorldBankImporter:
         self.db_manager = db_manager
 
     def find_wdi_csv(self) -> Path:
-        csv_files = list(self.robin_data_path.glob("*WDICSV*.csv"))
+        csv_files = list(self.store_data_path.glob("*WDICSV*.csv"))
         if not csv_files:
-            raise FileNotFoundError(f"No WDI CSV files found in {self.robin_data_path}")
+            raise FileNotFoundError(f"No WDI CSV files found in {self.store_data_path}")
         return sorted(csv_files)[-1]
 
     def import_all(self, batch_size: int = 500) -> Dict[str, int]:

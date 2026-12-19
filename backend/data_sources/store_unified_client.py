@@ -1,8 +1,8 @@
 """
-Robin Unified Data Client
-Unified access to ALL Robin data sources for Foodberg.
+Data-store Unified Data Client
+Unified access to ALL the data store data sources for Foodberg.
 
-This client follows Arcanum protocol: Robin is the single source of truth
+This client follows the shared-data protocol: the data store is the single source of truth
 for all economic and agricultural data across the workspace.
 
 Data Sources Accessed:
@@ -25,9 +25,9 @@ from datetime import datetime, timedelta
 import os
 
 
-class RobinUnifiedClient:
+class StoreUnifiedClient:
     """
-    Unified client for accessing all Robin data sources.
+    Unified client for accessing all the data store data sources.
 
     Provides a single interface to:
     - WASDE agricultural data
@@ -37,22 +37,22 @@ class RobinUnifiedClient:
     - USDA FoodData Central nutrition data
     """
 
-    # Base path to Robin's data store
-    ROBIN_BASE = Path(os.environ.get("ROBIN_DATA_DIR", "Inputs/robin"))
+    # Base path to the data store
+    STORE_BASE = Path(os.environ.get("DATA_STORE_DIR", "Inputs/data_store"))
 
     def __init__(self):
-        """Initialize the unified Robin client."""
+        """Initialize the unified data-store client."""
         self.data_paths = {
-            "wasde": self.ROBIN_BASE / "DATA" / "USDA_WASDE",
-            "fred": self.ROBIN_BASE / "DATA" / "FRED",
-            "fred_db": self.ROBIN_BASE / "DATA" / "FRED" / "fred_data" / "fred_data.db",
-            "bls": self.ROBIN_BASE / "DATA" / "BLS",
-            "bls_prices": self.ROBIN_BASE / "DATA" / "BLS" / "prices",
-            "imf": self.ROBIN_BASE / "DATA" / "IMF",
-            "oecd": self.ROBIN_BASE / "DATA" / "OECD",
-            "worldbank": self.ROBIN_BASE / "DATA" / "WorldBank",
-            "fdc": self.ROBIN_BASE / "DATA" / "USDA_FoodDataCentral",
-            "fao": self.ROBIN_BASE / "DATA" / "FAO",  # To be created
+            "wasde": self.STORE_BASE / "DATA" / "USDA_WASDE",
+            "fred": self.STORE_BASE / "DATA" / "FRED",
+            "fred_db": self.STORE_BASE / "DATA" / "FRED" / "fred_data" / "fred_data.db",
+            "bls": self.STORE_BASE / "DATA" / "BLS",
+            "bls_prices": self.STORE_BASE / "DATA" / "BLS" / "prices",
+            "imf": self.STORE_BASE / "DATA" / "IMF",
+            "oecd": self.STORE_BASE / "DATA" / "OECD",
+            "worldbank": self.STORE_BASE / "DATA" / "WorldBank",
+            "fdc": self.STORE_BASE / "DATA" / "USDA_FoodDataCentral",
+            "fao": self.STORE_BASE / "DATA" / "FAO",  # To be created
         }
 
         # WASDE supported commodities (50 total)
@@ -94,7 +94,7 @@ class RobinUnifiedClient:
             exists = path.exists()
             self.available_sources[name] = exists
             if not exists and name not in ["fao"]:  # FAO to be created
-                print(f"[Robin] Warning: {name} data path not found: {path}")
+                print(f"[Store] Warning: {name} data path not found: {path}")
 
     def _get_wasde_commodities(self) -> List[str]:
         """Get list of all WASDE commodities."""
@@ -187,11 +187,11 @@ class RobinUnifiedClient:
         try:
             with open(latest, "r", encoding="utf-8") as f:
                 data = json.load(f)
-            data["_source"] = "robin_wasde"
+            data["_source"] = "store_wasde"
             data["_file"] = str(latest)
             return data
         except Exception as e:
-            print(f"[Robin] Error reading WASDE {commodity}: {e}")
+            print(f"[Store] Error reading WASDE {commodity}: {e}")
             return None
 
     def get_wasde_prices(self, commodity: str) -> List[Dict]:
@@ -214,7 +214,7 @@ class RobinUnifiedClient:
 
     def get_fred_series(self, series_id: str, limit: int = 100) -> List[Dict]:
         """
-        Get FRED time series data from Robin's FRED database.
+        Get FRED time series data from the data store's FRED database.
 
         Args:
             series_id: FRED series ID (e.g., 'CPIUFDSL')
@@ -225,7 +225,7 @@ class RobinUnifiedClient:
         """
         db_path = self.data_paths["fred_db"]
         if not db_path.exists():
-            print(f"[Robin] FRED database not found: {db_path}")
+            print(f"[Store] FRED database not found: {db_path}")
             return []
 
         try:
@@ -260,7 +260,7 @@ class RobinUnifiedClient:
             return []
 
         except Exception as e:
-            print(f"[Robin] Error querying FRED database: {e}")
+            print(f"[Store] Error querying FRED database: {e}")
             return []
 
     def get_fred_food_indicators(self) -> Dict[str, List[Dict]]:
@@ -276,7 +276,7 @@ class RobinUnifiedClient:
 
     def get_bls_prices(self, category: str = "cu") -> List[Dict]:
         """
-        Get BLS price data from Robin's BLS data store.
+        Get BLS price data from the data store's BLS data store.
 
         Args:
             category: 'cu' for CPI, 'wp' for PPI, 'ip' for import prices
@@ -298,7 +298,7 @@ class RobinUnifiedClient:
                     elif isinstance(data, dict) and "data" in data:
                         all_data.extend(data["data"])
             except Exception as e:
-                print(f"[Robin] Error reading BLS file {file}: {e}")
+                print(f"[Store] Error reading BLS file {file}: {e}")
 
         return all_data
 
@@ -311,7 +311,7 @@ class RobinUnifiedClient:
                 with open(summary_files[0], "r", encoding="utf-8") as f:
                     return json.load(f)
             except Exception as e:
-                print(f"[Robin] Error reading BLS summary: {e}")
+                print(f"[Store] Error reading BLS summary: {e}")
 
         return {"error": "BLS food CPI data not found"}
 
@@ -346,7 +346,7 @@ class RobinUnifiedClient:
                         ):
                             commodities.append(row)
             except Exception as e:
-                print(f"[Robin] Error reading World Bank file {csv_file}: {e}")
+                print(f"[Store] Error reading World Bank file {csv_file}: {e}")
 
         return commodities[:1000]  # Limit to first 1000 matches
 
@@ -368,7 +368,7 @@ class RobinUnifiedClient:
                     elif isinstance(data, dict):
                         all_data.append(data)
             except Exception as e:
-                print(f"[Robin] Error reading IMF file {file}: {e}")
+                print(f"[Store] Error reading IMF file {file}: {e}")
 
         return all_data
 
@@ -387,7 +387,7 @@ class RobinUnifiedClient:
                 with open(file, "r", encoding="utf-8") as f:
                     return json.load(f)
             except Exception as e:
-                print(f"[Robin] Error reading FDC file {file}: {e}")
+                print(f"[Store] Error reading FDC file {file}: {e}")
 
         return None
 
@@ -423,14 +423,14 @@ class RobinUnifiedClient:
                     reader = csv.DictReader(f)
                     return {"data": list(reader), "source": file.name}
             except Exception as e:
-                print(f"[Robin] Error reading FAO file {file}: {e}")
+                print(f"[Store] Error reading FAO file {file}: {e}")
 
         return None
 
     # ==================== UNIFIED QUERIES ====================
 
     def get_all_sources_status(self) -> Dict[str, Dict]:
-        """Get status of all Robin data sources."""
+        """Get status of all the data store data sources."""
         status = {}
         for name, available in self.available_sources.items():
             path = self.data_paths[name]
@@ -494,7 +494,7 @@ class RobinUnifiedClient:
         return results
 
     def search_all_sources(self, query: str) -> Dict[str, List[Dict]]:
-        """Search for a term across all Robin data sources."""
+        """Search for a term across all the data store data sources."""
         query = query.lower()
         results = {}
 
@@ -525,17 +525,17 @@ class RobinUnifiedClient:
 
 
 # Convenience function for backward compatibility
-def get_robin_client() -> RobinUnifiedClient:
-    """Get a singleton instance of the Robin unified client."""
-    return RobinUnifiedClient()
+def get_store_client() -> StoreUnifiedClient:
+    """Get a singleton instance of the data store unified client."""
+    return StoreUnifiedClient()
 
 
 # Example usage
 if __name__ == "__main__":
-    client = RobinUnifiedClient()
+    client = StoreUnifiedClient()
 
     print("=" * 60)
-    print("ROBIN UNIFIED CLIENT - DATA SOURCE STATUS")
+    print("STORE UNIFIED CLIENT - DATA SOURCE STATUS")
     print("=" * 60)
 
     status = client.get_all_sources_status()

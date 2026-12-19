@@ -294,7 +294,7 @@ class WorldBankClient:
             "licence": "U.S. Government work (public domain)",
             "series_id_note": (
                 "retail_prices stores no publisher series id; the BLS item name "
-                "is the key. The APU series ids live in Robin's canonical store "
+                "is the key. The APU series ids live in the data store's canonical store "
                 "(BLS AP archive)."),
         },
         "nass": {

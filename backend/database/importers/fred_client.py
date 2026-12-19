@@ -82,14 +82,14 @@ class FREDClient:
         if api_key:
             self.api_key = api_key
         else:
-            # Try to load from Robin's api_keys.json
+            # Try to load from the data store's api_keys.json
             api_keys_path = Path(os.environ.get("API_KEYS_PATH", "backend/config/api_keys.json"))
             if api_keys_path.exists():
                 with open(api_keys_path, 'r') as f:
                     keys = json.load(f)
                     self.api_key = keys.get('fred_api_key')
             else:
-                raise ValueError("No API key provided and Robin's api_keys.json not found")
+                raise ValueError("No API key provided and the data store's api_keys.json not found")
 
         self.base_url = "https://api.stlouisfed.org/fred"
         self.db_manager = DatabaseManager()

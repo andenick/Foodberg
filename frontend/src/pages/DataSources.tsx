@@ -318,7 +318,7 @@ export default function DataSources() {
                 </div>
             </div>
 
-            {/* Reindex control — non-disruptive, bottom of page (Carson site DNA) */}
+            {/* Reindex control — non-disruptive, bottom of page (site standard) */}
             <div className="card mt-8 border-ark-line">
                 <div className="flex items-center justify-between gap-4 flex-wrap">
                     <div>

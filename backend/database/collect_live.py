@@ -1,6 +1,6 @@
 """
 Live Data Collector for Foodberg
-Fetches fresh data from live APIs that aren't available via Robin's offline stores.
+Fetches fresh data from live APIs that aren't available via the data store's offline stores.
 
 Usage:
     cd backend
@@ -233,7 +233,7 @@ def collect_fao_real_csv(db_manager: DatabaseManager) -> Dict:
                         .first()
                     )
                     if existing:
-                        # Update value if different (real data replacing Robin snapshot)
+                        # Update value if different (real data replacing the data store snapshot)
                         if abs(existing.price - float(obs["value"])) > 0.01:
                             existing.price = float(obs["value"])
                             inserted += 1

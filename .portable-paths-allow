@@ -1,0 +1,179 @@
+# Recorded exemptions (Portable Paths Standard). Each entry is narrow: one file or one folder glob, one class.
+# Every match is a public name: the owner's name and personal-site link (author-identity policy), the
+# public ecosystem brand and hub, public sibling sites, names of cited public authors, or ordinary words.
+
+[[allow]]
+path = "LICENSE"
+class = "private-name"
+reason = "Owner's name in the copyright line; allowed by the author-identity policy."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "README.md"
+pattern = '[A]nderson'
+class = "private-name"
+reason = "Owner's name in the citation block; allowed by the author-identity policy."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "Technical/scripts/aa_downloader.py"
+pattern = '[R]obin Nagle|[J]ane Ziegelman|[R]obert (Sullivan|Sietsema)'
+class = "private-name"
+reason = "Names of public authors of cited books in an acquisition list; unrelated to any workspace member."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "Technical/scripts/acquire_nyc_canonical.py"
+pattern = '[A]nna.s Archive'
+class = "private-name"
+reason = "Name of a public shadow library in acquisition notes; not a workspace member."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "Technical/src/usda-market-news-client.js"
+pattern = '[G]REEN CABBAGE|[R]ED CABBAGE'
+class = "private-name"
+reason = "Ordinary colour words in a produce-name list."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "frontend/index.html"
+class = "private-name"
+reason = "Public ecosystem brand, the hub hostname and the owner's personal-site link in the page footer, text or comments; allowed by the author-identity policy."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "frontend/public/favicon.svg"
+class = "private-name"
+reason = "Public ecosystem brand, the hub hostname and the owner's personal-site link in the page footer, text or comments; allowed by the author-identity policy."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "frontend/public/llms.txt"
+class = "private-name"
+reason = "Public ecosystem brand, the hub hostname and the owner's personal-site link in the page footer, text or comments; allowed by the author-identity policy."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "frontend/src/App.tsx"
+class = "private-name"
+reason = "Public ecosystem brand, the hub hostname and the owner's personal-site link in the page footer, text or comments; allowed by the author-identity policy."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "frontend/src/arcanum/ecosystem.json"
+class = "private-name"
+reason = "Shared site-kit ecosystem list: ecosystem brand, hub hostname, owner's personal-site link and public sibling-site entries. Every flagged line is one of these."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "frontend/src/arcanum/ArcanumChrome.tsx"
+class = "private-name"
+reason = "Vendored shared site-kit component: ecosystem brand, hub hostname and owner's personal-site link in markup and comments. Every flagged line is one of these."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "frontend/src/arcanum/arcanum.css"
+class = "private-name"
+reason = "Vendored shared site-kit stylesheet: ecosystem brand, hub hostname, owner's personal-site link and public sibling-site names in comments. Every flagged line is one of these."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "frontend/src/arcanum/ArkCode.tsx"
+pattern = '[A]rcanum|[a]rcanum'
+class = "private-name"
+reason = "Vendored shared site-kit file; names the public ecosystem brand and kit file names."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "frontend/src/arcanum/ArkDownloads.tsx"
+pattern = '[A]rcanum|[a]rcanum'
+class = "private-name"
+reason = "Vendored shared site-kit file; names the public ecosystem brand and kit file names."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "frontend/src/arcanum/ArkTriad.tsx"
+pattern = '[A]rcanum|[a]rcanum'
+class = "private-name"
+reason = "Vendored shared site-kit file; names the public ecosystem brand and kit file names."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "frontend/src/arcanum/arkChartTheme.ts"
+pattern = '[A]rcanum|[a]rcanum'
+class = "private-name"
+reason = "Vendored shared site-kit file; names the public ecosystem brand and kit file names."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "frontend/src/arcanum/arkTransforms.ts"
+pattern = '[A]rcanum|[a]rcanum'
+class = "private-name"
+reason = "Vendored shared site-kit file; names the public ecosystem brand and kit file names."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "frontend/src/arcanum/foodberg-theme.css"
+pattern = '[A]rcanum|[a]rcanum'
+class = "private-name"
+reason = "Vendored shared site-kit file; names the public ecosystem brand and kit file names."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "frontend/src/pages/*"
+pattern = '[A]rcanum|[a]rcanum'
+class = "private-name"
+reason = "Imports and comments name the vendored site-kit folder and the public ecosystem brand; every flagged line in this glob is one of these."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "frontend/src/components/*"
+pattern = '[A]rcanum|[a]rcanum'
+class = "private-name"
+reason = "Imports and comments name the vendored site-kit folder and the public ecosystem brand; every flagged line in this glob is one of these."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "frontend/src/main.tsx"
+pattern = '[A]rcanum|[a]rcanum'
+class = "private-name"
+reason = "Imports and comments name the vendored site-kit folder and the public ecosystem brand; every flagged line in this glob is one of these."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "frontend/src/index.css"
+pattern = '[A]rcanum|[a]rcanum'
+class = "private-name"
+reason = "Imports and comments name the vendored site-kit folder and the public ecosystem brand; every flagged line in this glob is one of these."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "frontend/tailwind.config.js"
+pattern = '[A]rcanum|[a]rcanum'
+class = "private-name"
+reason = "Imports and comments name the vendored site-kit folder and the public ecosystem brand; every flagged line in this glob is one of these."
+owner = "repository-maintainer"
+review_by = 2027-06-30

@@ -1,6 +1,6 @@
 """
 BLS Food CPI Importer
-Loads BLS Consumer Price Index data from Robin's CSV files into SQLite database
+Loads BLS Consumer Price Index data from the data store's CSV files into SQLite database
 """
 
 import csv
@@ -17,7 +17,7 @@ logger = logging.getLogger(__name__)
 
 class BLSImporter:
     """
-    Import BLS CPI data from Robin's CSV files
+    Import BLS CPI data from the data store's CSV files
 
     Handles:
     - Parsing BLS data CSV files
@@ -48,25 +48,25 @@ class BLSImporter:
         "CUUR0000SAE": "CPI - Energy",
     }
 
-    def __init__(self, robin_data_path: Optional[str] = None):
+    def __init__(self, store_data_path: Optional[str] = None):
         """
         Initialize BLS importer
 
         Args:
-            robin_data_path: Path to Robin's BLS data directory.
-                            Defaults to Inputs/robin/API_MODULES/BLS/data/
+            store_data_path: Path to the data store's BLS data directory.
+                            Defaults to Inputs/data_store/API_MODULES/BLS/data/
         """
-        if robin_data_path is None:
-            robin_data_path = os.environ.get("ROBIN_DATA_DIR", "Inputs/robin") + "/API_MODULES/BLS/data"
+        if store_data_path is None:
+            store_data_path = os.environ.get("DATA_STORE_DIR", "Inputs/data_store") + "/API_MODULES/BLS/data"
 
-        self.robin_data_path = Path(robin_data_path)
-        if not self.robin_data_path.exists():
+        self.store_data_path = Path(store_data_path)
+        if not self.store_data_path.exists():
             raise FileNotFoundError(
-                f"Robin BLS data directory not found: {robin_data_path}"
+                f"data-store BLS data directory not found: {store_data_path}"
             )
 
         self.db_manager = None
-        logger.info(f"BLS Importer initialized: {robin_data_path}")
+        logger.info(f"BLS Importer initialized: {store_data_path}")
 
     def set_database_manager(self, db_manager: DatabaseManager):
         """Set the database manager to use for imports"""
@@ -74,9 +74,9 @@ class BLSImporter:
 
     def find_latest_csv(self) -> Path:
         """Find the most recent BLS CSV file"""
-        csv_files = list(self.robin_data_path.glob("bls_data_*.csv"))
+        csv_files = list(self.store_data_path.glob("bls_data_*.csv"))
         if not csv_files:
-            raise FileNotFoundError(f"No BLS CSV files found in {self.robin_data_path}")
+            raise FileNotFoundError(f"No BLS CSV files found in {self.store_data_path}")
 
         # Sort by name (date in filename) and get latest
         return sorted(csv_files)[-1]

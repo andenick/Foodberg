@@ -1,6 +1,6 @@
 """
 WASDE Data Importer
-Loads USDA NASS WASDE data from Robin's canonical JSON files into SQLite database
+Loads USDA NASS WASDE data from the data store's canonical JSON files into SQLite database
 """
 
 import json
@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 
 class WASDEImporter:
     """
-    Import WASDE agricultural data from Robin's JSON files
+    Import WASDE agricultural data from the data store's JSON files
 
     Handles:
     - Parsing 35 JSON files (189 MB)
@@ -27,25 +27,25 @@ class WASDEImporter:
     - Bulk insert with progress tracking
     """
 
-    def __init__(self, robin_data_path: Optional[str] = None):
+    def __init__(self, store_data_path: Optional[str] = None):
         """
         Initialize WASDE importer
 
         Args:
-            robin_data_path: Path to Robin's WASDE data directory.
-                            Defaults to Inputs/robin/DATA/USDA_WASDE/
+            store_data_path: Path to the data store's WASDE data directory.
+                            Defaults to Inputs/data_store/DATA/USDA_WASDE/
         """
-        if robin_data_path is None:
-            robin_data_path = os.environ.get("ROBIN_DATA_DIR", "Inputs/robin") + "/DATA/USDA_WASDE"
+        if store_data_path is None:
+            store_data_path = os.environ.get("DATA_STORE_DIR", "Inputs/data_store") + "/DATA/USDA_WASDE"
 
-        self.robin_data_path = Path(robin_data_path)
-        if not self.robin_data_path.exists():
+        self.store_data_path = Path(store_data_path)
+        if not self.store_data_path.exists():
             raise FileNotFoundError(
-                f"Robin WASDE data directory not found: {robin_data_path}"
+                f"data-store WASDE data directory not found: {store_data_path}"
             )
 
         self.db_manager = None
-        logger.info(f"WASDE Importer initialized: {robin_data_path}")
+        logger.info(f"WASDE Importer initialized: {store_data_path}")
 
     def set_database_manager(self, db_manager: DatabaseManager):
         """Set the database manager to use for imports"""
@@ -53,7 +53,7 @@ class WASDEImporter:
 
     def import_all_commodities(self, batch_size: int = 1000) -> Dict[str, int]:
         """
-        Import all WASDE commodity data from Robin's JSON files
+        Import all WASDE commodity data from the data store's JSON files
 
         Args:
             batch_size: Number of records to insert per batch
@@ -65,10 +65,10 @@ class WASDEImporter:
             raise ValueError("Database manager not set. Call set_database_manager() first.")
 
         # Find all WASDE JSON files
-        json_files = list(self.robin_data_path.glob("wasde_*.json"))
+        json_files = list(self.store_data_path.glob("wasde_*.json"))
 
         if not json_files:
-            raise FileNotFoundError(f"No WASDE JSON files found in {self.robin_data_path}")
+            raise FileNotFoundError(f"No WASDE JSON files found in {self.store_data_path}")
 
         stats = {
             'files_processed': 0,
@@ -290,7 +290,7 @@ class WASDEImporter:
         Returns:
             Import statistics
         """
-        json_file = self.robin_data_path / f"wasde_{commodity.lower()}_2025-10-23.json"
+        json_file = self.store_data_path / f"wasde_{commodity.lower()}_2025-10-23.json"
 
         if not json_file.exists():
             raise FileNotFoundError(f"WASDE file not found: {json_file}")
@@ -329,8 +329,8 @@ class WASDEImporter:
 if __name__ == '__main__':
     import argparse
 
-    parser = argparse.ArgumentParser(description='Import WASDE data from Robin into database')
-    parser.add_argument('--data-path', help='Path to Robin WASDE data directory')
+    parser = argparse.ArgumentParser(description='Import WASDE data from the data store into database')
+    parser.add_argument('--data-path', help='Path to data-store WASDE data directory')
     parser.add_argument('--db-path', help='Path to SQLite database file')
     parser.add_argument('--commodity', help='Import single commodity only')
     parser.add_argument('--batch-size', type=int, default=1000, help='Batch size for inserts')
@@ -342,7 +342,7 @@ if __name__ == '__main__':
     db_manager.create_tables()
 
     # Initialize importer
-    importer = WASDEImporter(robin_data_path=args.data_path)
+    importer = WASDEImporter(store_data_path=args.data_path)
     importer.set_database_manager(db_manager)
 
     # Run import

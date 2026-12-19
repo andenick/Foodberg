@@ -2,7 +2,7 @@
 
 **🟢 LIVE AT [foodberg.org](https://foodberg.org)** — A full-stack web application for exploring historical food commodity prices, built with React and FastAPI. Its multi-source SQLite build covers USDA NASS history, USDA PSD, World Bank Pink Sheet, FAO producer prices, and BLS retail data, with honest coverage badges rather than fabricated trend lines.
 
-> **Project state:** Deployed via Carson on a self-hosted Docker box behind Cloudflare Tunnel (FastAPI + Caddy → SPA). Data is acquired by the maintainer's collectors, rebaked through `rebake_history.py`, and baked into the production Docker image. Multi-source Price Explorer with source-picker tabs; three-mode Geographic page (FAOSTAT producer, US state NASS, World Bank indicators); honest coverage badges — no fabricated trend lines.
+> **Project state:** Deployed on a self-hosted Docker box behind Cloudflare Tunnel (FastAPI + Caddy → SPA). Data is acquired by the maintainer's collectors, rebaked through `rebake_history.py`, and baked into the production Docker image. Multi-source Price Explorer with source-picker tabs; three-mode Geographic page (FAOSTAT producer, US state NASS, World Bank indicators); honest coverage badges — no fabricated trend lines.
 
 > **Living status (verified 2026-07-17):** the website remains active and live. The separate
 > document track has advanced: **895 Hopper-read documents** were landed in `Knowledge_Base/`,
@@ -30,6 +30,23 @@ foodberg/frontend           ──npm build──►  dist/  ──────�
 ```
 
 Data is acquired offline by the maintainer's collectors into a private data store (NASS history, FAOSTAT bulk, Pink Sheet, BLS AP). The rebake script (`backend/database/rebake_history.py` in the deploy tree) reads from those stores and produces `foodberg.db`, which is baked into the Docker image. No runtime API calls in production.
+
+---
+
+## Setup
+
+Everything below runs from the folder you cloned.
+
+1. Install the backend dependencies: `pip install -r backend/requirements.txt` (frontend: `npm ci` in `frontend/`).
+2. Create your settings file: copy `.env.example` to `.env` and set each variable. Every path variable is
+   optional; the defaults are folders inside the repository (`Inputs/data_store`, `Inputs/stores`).
+3. Place the offline data store in `Inputs/data_store` (or point `DATA_STORE_DIR` at it). The store is not
+   part of the repository.
+4. Check the setup: `python scripts/check_setup.py` prints `OK` or `MISSING <name>: <how to fix>` for each
+   variable and exits 1 if a required one is missing.
+
+Paths are resolved in `paths.py`: command-line value, environment variable, `.env`, then a default inside
+the repository.
 
 ---
 
@@ -108,7 +125,7 @@ Foodberg/
 | Frontend | React 19, TypeScript, Vite, Tailwind CSS, Recharts |
 | Backend | FastAPI, Python, SQLAlchemy |
 | Database | SQLite, multi-million-row production build (exact counts vary by rebake) |
-| Deployment | Docker + Caddy + Cloudflare Tunnel (self-hosted Carson box) |
+| Deployment | Docker + Caddy + Cloudflare Tunnel (self-hosted box) |
 | Data Pipeline | offline collectors → rebake_history.py → baked image |
 
 ---

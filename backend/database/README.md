@@ -345,7 +345,7 @@ python test_database.py
 - World Bank
 - API Ninja
 
-**Robin Council Tool**: Data collection and curation
+**data store**: Data collection and curation
 **Foodberg Backend**: Database integration and API
 **Built with**: SQLAlchemy 2.0.31, SQLite 3, FastAPI
 

@@ -186,7 +186,7 @@ def main():
     print("3. Deploy updated code")
     print("4. Verify monitoring dashboards")
     print("\n📊 Monitor at:")
-    print("   Sentry: https://sentry.io/organizations/your-org/<workspace>/foodberg/")
+    print("   Sentry: https://sentry.io/organizations/<your-org>/")
     print("   Uptime Robot: https://uptimerobot.com/dashboard")
     print("   Render Metrics: https://dashboard.render.com")
 

@@ -1,7 +1,7 @@
 """
-Robin Client - WASDE Data Reader
-Accesses WASDE agricultural data from Robin's canonical data store.
-Follows Arcanum protocol: Robin as single source of truth for workspace-wide data.
+Data-store Client - WASDE Data Reader
+Accesses WASDE agricultural data from the data store's canonical data store.
+Follows the shared-data protocol: the data store as the single source of truth for workspace-wide data.
 """
 
 import json
@@ -11,20 +11,20 @@ import datetime
 import os
 
 
-class RobinWASDEClient:
+class StoreWASDEClient:
     """
     Client to access WASDE (World Agricultural Supply and Demand Estimates) data
-    from the Robin Council tool's canonical data store.
+    from the data-store tool's canonical data store.
 
-    Following Arcanum protocol: All projects access centralized data from Robin,
+    Following the shared-data protocol: All projects access centralized data from the data store,
     rather than maintaining their own copies or making direct API calls.
     """
 
     def __init__(self):
-        # Path to Robin's canonical WASDE data store
-        self.robin_data_path = Path(os.environ.get("ROBIN_DATA_DIR", "Inputs/robin")) / "DATA" / "USDA_WASDE"
+        # Path to the data store's canonical WASDE data store
+        self.store_data_path = Path(os.environ.get("DATA_STORE_DIR", "Inputs/data_store")) / "DATA" / "USDA_WASDE"
 
-        # Supported commodities (matching Robin's comprehensive WASDE collector)
+        # Supported commodities (matching the data store's comprehensive WASDE collector)
         # ALL 50 WASDE COMMODITIES
         
         # Core Grains (6)
@@ -74,10 +74,10 @@ class RobinWASDEClient:
                                        specialty_grains + pulses + vegetables + 
                                        nuts + fruits + forage + other)
 
-        if not self.robin_data_path.exists():
+        if not self.store_data_path.exists():
             raise FileNotFoundError(
-                f"Robin WASDE data directory not found: {self.robin_data_path}. "
-                "Ensure Robin's nass_collector.py has been run to populate data."
+                f"data-store WASDE data directory not found: {self.store_data_path}. "
+                "Ensure the data store's nass_collector.py has been run to populate data."
             )
 
     def get_latest_file(self, commodity: str) -> Optional[Path]:
@@ -100,7 +100,7 @@ class RobinWASDEClient:
 
         # Pattern: wasde_{commodity}_YYYY-MM-DD.json
         pattern = f"wasde_{commodity}_*.json"
-        files = list(self.robin_data_path.glob(pattern))
+        files = list(self.store_data_path.glob(pattern))
 
         if not files:
             return None
@@ -247,7 +247,7 @@ class RobinWASDEClient:
 
 # Example usage
 if __name__ == "__main__":
-    client = RobinWASDEClient()
+    client = StoreWASDEClient()
 
     # List available commodities
     print("Available WASDE commodities:")

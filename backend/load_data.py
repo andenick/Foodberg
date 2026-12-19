@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Foodberg Data Loader CLI
-Unified interface to load data from all Robin sources into Foodberg database
+Unified interface to load data from all the data store sources into Foodberg database
 
 Usage:
     python load_data.py --all          # Load from all sources
@@ -147,7 +147,7 @@ def load_fred(db_manager: DatabaseManager):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Foodberg Data Loader - Import data from Robin sources"
+        description="Foodberg Data Loader - Import data from the data store sources"
     )
     parser.add_argument(
         "--all", action="store_true", help="Load from all available sources"

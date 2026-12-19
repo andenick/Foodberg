@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Comprehensive WASDE Data Import
-Imports all 35 commodities from Robin's JSON files
+Imports all 35 commodities from the data store's JSON files
 Target: 1-2M+ records across 188MB of data
 """
 
@@ -20,18 +20,18 @@ logger = logging.getLogger(__name__)
 
 class ComprehensiveWASDEImporter:
     """
-    Import all 35 WASDE commodities from Robin's DATA directory
+    Import all 35 WASDE commodities from the data store's DATA directory
     """
 
-    def __init__(self, robin_data_path=os.environ.get("ROBIN_WASDE_DIR", "Inputs/robin/DATA/USDA_WASDE")):
-        self.robin_data_path = Path(robin_data_path)
-        if not self.robin_data_path.exists():
-            raise FileNotFoundError(f"Robin WASDE data directory not found: {robin_data_path}")
+    def __init__(self, store_data_path=os.environ.get("DATA_STORE_WASDE_DIR", "Inputs/data_store/DATA/USDA_WASDE")):
+        self.store_data_path = Path(store_data_path)
+        if not self.store_data_path.exists():
+            raise FileNotFoundError(f"data-store WASDE data directory not found: {store_data_path}")
         self.db_manager = DatabaseManager()
 
     def get_available_commodity_files(self):
-        """Find all WASDE JSON files in Robin's directory"""
-        files = list(self.robin_data_path.glob("wasde_*.json"))
+        """Find all WASDE JSON files in the data store's directory"""
+        files = list(self.store_data_path.glob("wasde_*.json"))
         commodities = []
 
         for file_path in sorted(files):
@@ -204,7 +204,7 @@ class ComprehensiveWASDEImporter:
         """Import all available commodities"""
         print("\n" + "="*80)
         print("COMPREHENSIVE WASDE DATA IMPORT")
-        print("Source: Robin data (set ROBIN_DATA_DIR env var)")
+        print("Source: the data store data (set DATA_STORE_DIR env var)")
         print("="*80)
 
         # Get commodity files

@@ -26,7 +26,7 @@ from data_sources.fred_client import FREDClient
 from data_sources.fao_client import FAOClient
 from data_sources.worldbank_client import WorldBankClient
 from data_sources.usda_client import USDAMarketNewsClient
-from data_sources.robin_client import RobinWASDEClient
+from data_sources.store_client import StoreWASDEClient
 from database.manager import DatabaseManager
 
 
@@ -117,7 +117,7 @@ app = FastAPI(
 app.add_middleware(RateLimitMiddleware, requests_per_minute=100)
 app.add_middleware(SecurityHeadersMiddleware)
 
-# Carson Telemetry Standard v1.0 (Layer 2) — one usage_events row per request.
+# Telemetry Standard v1.0 (Layer 2) — one usage_events row per request.
 # Wrapped so a missing/broken telemetry package can never block API startup.
 try:
     from carson_telemetry import telemetry
@@ -1035,17 +1035,17 @@ async def get_database_stats():
         raise HTTPException(status_code=500, detail=str(e))
 
 
-# ==================== WASDE ENDPOINTS (Robin Integration) ====================
+# ==================== WASDE ENDPOINTS (data-store Integration) ====================
 
 
 @app.get("/api/wasde/commodities")
 async def get_wasde_commodities():
-    """Get list of available WASDE commodities from Robin data store"""
+    """Get list of available WASDE commodities from the data store"""
     try:
-        robin_client = RobinWASDEClient()
-        commodities = robin_client.get_available_commodities()
+        store_client = StoreWASDEClient()
+        commodities = store_client.get_available_commodities()
         return {
-            "source": "Robin Council Tool - USDA NASS WASDE Data",
+            "source": "data store - USDA NASS WASDE Data",
             "commodities": commodities,
         }
     except Exception as e:
@@ -1154,7 +1154,7 @@ async def get_wasde_data(commodity: str, limit: int = 5000):
 
         return {
             "commodity": commodity.upper(),
-            "source": "USDA NASS (via Robin)",
+            "source": "USDA NASS (via the data store)",
             "has_history": False,
             "data_points": len(records),
             "data": records,
@@ -1167,8 +1167,8 @@ async def get_wasde_data(commodity: str, limit: int = 5000):
 async def get_wasde_national(commodity: str):
     """Get national-level (US TOTAL) WASDE data for a commodity"""
     try:
-        robin_client = RobinWASDEClient()
-        data = robin_client.get_national_data(commodity)
+        store_client = StoreWASDEClient()
+        data = store_client.get_national_data(commodity)
 
         if not data:
             raise HTTPException(
@@ -1191,8 +1191,8 @@ async def get_wasde_national(commodity: str):
 async def get_wasde_state(commodity: str, state: str):
     """Get state-level WASDE data for a commodity"""
     try:
-        robin_client = RobinWASDEClient()
-        data = robin_client.get_state_data(commodity, state)
+        store_client = StoreWASDEClient()
+        data = store_client.get_state_data(commodity, state)
 
         if not data or len(data) == 0:
             raise HTTPException(

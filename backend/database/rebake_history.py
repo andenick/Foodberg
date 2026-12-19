@@ -5,7 +5,7 @@ Foodberg DB rebake — maximal food-data coverage (2026-06-12 campaign).
 Run LOCALLY (not in the container) against backend/data/foodberg.db, then
 rebuild/redeploy the backend image. Raw sqlite3 for speed (~2M rows).
 
-What it loads (all from Robin's canonical store, all public-domain/CC-BY):
+What it loads (all from the data store's canonical store, all public-domain/CC-BY):
 
   1. USDA NASS HISTORY  (DATA/USDA_NASS_HISTORY/nass_hist_*.json)
        -> wasde_data    PRICE RECEIVED / PRODUCTION / YIELD series,
@@ -34,7 +34,7 @@ What it loads (all from Robin's canonical store, all public-domain/CC-BY):
   7. Composite indices  (derived from 2/4 above + economic_indicators)
        -> composite_indices     recomputed and upserted every rebake.
 
-USDA PSD (quantities) stays in Robin's raw store — acquired but not baked
+USDA PSD (quantities) stays in the data store's raw store — acquired but not baked
 (no current page consumes supply/demand quantities; honest deferral).
 
 No synthetic values: every row is copied verbatim from the source artifact.
@@ -60,15 +60,15 @@ if str(BACKEND) not in sys.path:          # so `indices.composite` resolves
 
 DB_PATH = BACKEND / "data" / "foodberg.db"
 
-# Robin's canonical data store. Never hardcode an absolute workspace path here:
-# this file ships in the public repo. Set ROBIN_DATA_PATH, or rely on the
+# The data store's canonical data store. Never hardcode an absolute workspace path here:
+# this file ships in the public repo. Set DATA_STORE_PATH, or rely on the
 # relative default when the project sits inside the workspace.
-_robin_env = (os.environ.get("ROBIN_DATA_PATH") or os.environ.get("ROBIN_DATA_DIR") or "").strip()
-ROBIN = Path(_robin_env) if _robin_env else Path("robin_data")
-if not ROBIN.is_dir():
+_store_env = (os.environ.get("DATA_STORE_PATH") or os.environ.get("DATA_STORE_DIR") or "").strip()
+STORE_DIR = Path(_store_env) if _store_env else Path("store_data")
+if not STORE_DIR.is_dir():
     raise FileNotFoundError(
-        "ROBIN_DATA_PATH not set and default not found. "
-        "Set ROBIN_DATA_PATH env var to the Robin DATA directory."
+        "DATA_STORE_PATH not set and default not found. "
+        "Set DATA_STORE_PATH env var to the data-store DATA directory."
     )
 
 COLLECTED = BACKEND / "data" / "collected"
@@ -97,11 +97,11 @@ COLLECTED_SOURCES = (
     (COLLECTED_FRED_DEFLATOR, "FRED"),
 )
 
-NASS_DIR = ROBIN / "USDA_NASS_HISTORY"
-FAO_PRICES_CSV = ROBIN / "FAO/FAOSTAT_BULK/Prices_E_All_Data_(Normalized).csv"
-FAO_CPI_CSV = ROBIN / "FAO/FAOSTAT_BULK/ConsumerPriceIndices_E_All_Data_(Normalized).csv"
-PINKSHEET_XLSX = ROBIN / "WORLD_BANK_PINKSHEET/CMO-Historical-Data-Monthly.xlsx"
-BLS_AP_DIR = ROBIN / "BLS_AP"
+NASS_DIR = STORE_DIR / "USDA_NASS_HISTORY"
+FAO_PRICES_CSV = STORE_DIR / "FAO/FAOSTAT_BULK/Prices_E_All_Data_(Normalized).csv"
+FAO_CPI_CSV = STORE_DIR / "FAO/FAOSTAT_BULK/ConsumerPriceIndices_E_All_Data_(Normalized).csv"
+PINKSHEET_XLSX = STORE_DIR / "WORLD_BANK_PINKSHEET/CMO-Historical-Data-Monthly.xlsx"
+BLS_AP_DIR = STORE_DIR / "BLS_AP"
 
 NOW = datetime.datetime.now().isoformat(sep=" ", timespec="seconds")
 BATCH = 5000

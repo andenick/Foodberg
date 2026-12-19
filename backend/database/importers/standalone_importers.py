@@ -1,6 +1,6 @@
 """
 Standalone Data Importers for Foodberg
-Imports from Foodberg's own collected JSON files (not Robin dependency)
+Imports from Foodberg's own collected JSON files (not the data store dependency)
 """
 
 import json

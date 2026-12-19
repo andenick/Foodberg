@@ -1,0 +1,15 @@
+# Caller for the shared Portable Paths checker (Portable Paths Standard, section 6).
+# It runs only on demand for now. Switch `on:` to `[push, pull_request]` once the shared checker
+# repository is published; a push trigger would fail until then.
+#
+# Replace <owner>/<repo> with the checker repository and <sha> with the full commit SHA to pin.
+name: path-check
+on: workflow_dispatch
+jobs:
+  path-check:
+    uses: <owner>/<repo>/.github/workflows/path-check.yml@<sha>
+    with:
+      visibility: public
+      history: true
+      checker_repository: <owner>/<repo>
+      checker_ref: <sha>

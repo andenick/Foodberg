@@ -1,7 +1,7 @@
 """
 Master Import Script for Foodberg
 Runs all data importers in sequence, populating the SQLite database
-from Robin's canonical data stores and local Inputs/ files.
+from the data store's canonical data stores and local Inputs/ files.
 
 Usage:
     cd backend

@@ -92,10 +92,10 @@ if str(BACKEND) not in sys.path:
     sys.path.insert(0, str(BACKEND))
 from data_sources.worldbank_client import WorldBankClient  # noqa: E402
 
-# Robin's canonical BLS AP store (same resolution rule as rebake_history.py).
-_robin_env = (os.environ.get("ROBIN_DATA_PATH") or os.environ.get("ROBIN_DATA_DIR") or "").strip()
-ROBIN = Path(_robin_env) if _robin_env else Path("robin_data")
-BLS_AP_DIR = ROBIN / "BLS_AP"
+# The data store's canonical BLS AP store (same resolution rule as rebake_history.py).
+_store_env = (os.environ.get("DATA_STORE_PATH") or os.environ.get("DATA_STORE_DIR") or "").strip()
+STORE_DIR = Path(_store_env) if _store_env else Path("store_data")
+BLS_AP_DIR = STORE_DIR / "BLS_AP"
 
 FRED_CSV = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"
 FRED_SERIES_PAGE = "https://fred.stlouisfed.org/series/{sid}"
@@ -140,7 +140,7 @@ AP_REGIONAL: Dict[str, Dict[str, str]] = {
     },
 }
 AP_ITEM_CODE = "712311"
-AP_ITEM_BASE = "Tomatoes, field grown"          # BLS item 712311, as in Robin
+AP_ITEM_BASE = "Tomatoes, field grown"          # BLS item 712311, as in the data store
 AP_UNIT = "$ per lb"
 AP_TITLE_TMPL = ("Average Price: Tomatoes, Field Grown (Cost per Pound/453.6 "
                  "Grams) in the {area}")
@@ -291,7 +291,7 @@ def fetch_bls_v1(sids: List[str]) -> Dict[str, Dict[str, Any]]:
 # ---------------------------------------------------------------------------
 
 def _ap_catalog_end() -> Optional[str]:
-    """Newest real observation across Robin's whole BLS AP store."""
+    """Newest real observation across the data store's whole BLS AP store."""
     end = None
     for path in sorted(BLS_AP_DIR.glob("ap_fred_*.json")):
         try:
@@ -322,7 +322,7 @@ def _liveness(series_end: Optional[str], catalog_end: Optional[str]
 
 
 def write_ap_artifacts(fetched: Dict[str, List[Dict[str, Any]]]) -> List[Path]:
-    """Write Robin ap_fred_*.json files in the established shape, extended."""
+    """Write the data store ap_fred_*.json files in the established shape, extended."""
     BLS_AP_DIR.mkdir(parents=True, exist_ok=True)
     written: List[Path] = []
     # Catalog end must account for the series being written now.

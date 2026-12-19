@@ -1,6 +1,6 @@
 """
 Historical USDA Food Data Importer
-Imports 85 JSON files from Robin's OTHER_APIS/USDA_FOOD/data/historical/
+Imports 85 JSON files from the data store's OTHER_APIS/USDA_FOOD/data/historical/
 into the retail_prices table.
 
 Each file contains a commodity with current price, metadata, and ~365 days
@@ -25,21 +25,21 @@ from database.manager import DatabaseManager
 
 logger = logging.getLogger(__name__)
 
-ROBIN_HISTORICAL_PATH = Path(
-    os.environ.get("ROBIN_DATA_DIR", "Inputs/robin") + "/DATA/OTHER_APIS/USDA_FOOD/data/historical"
+STORE_HISTORICAL_PATH = Path(
+    os.environ.get("DATA_STORE_DIR", "Inputs/data_store") + "/DATA/OTHER_APIS/USDA_FOOD/data/historical"
 )
 
 NON_FOOD_ITEMS = {"gold", "silver", "crude", "heating", "natural"}
 
 
 class HistoricalImporter:
-    """Import Robin's historical USDA_FOOD commodity price data"""
+    """Import the data store's historical USDA_FOOD commodity price data"""
 
     def __init__(self, data_path: Optional[str] = None):
-        self.data_path = Path(data_path) if data_path else ROBIN_HISTORICAL_PATH
+        self.data_path = Path(data_path) if data_path else STORE_HISTORICAL_PATH
         if not self.data_path.exists():
             raise FileNotFoundError(
-                f"Robin historical data not found: {self.data_path}"
+                f"the data store historical data not found: {self.data_path}"
             )
         self.db_manager = None
 
@@ -67,7 +67,7 @@ class HistoricalImporter:
         }
 
         print(f"\n{'='*70}")
-        print("ROBIN HISTORICAL USDA_FOOD DATA IMPORT")
+        print("STORE HISTORICAL USDA_FOOD DATA IMPORT")
         print(f"Source: {self.data_path}")
         print(f"Files found: {len(files)}")
         print(f"{'='*70}\n")

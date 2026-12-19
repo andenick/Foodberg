@@ -30,7 +30,7 @@ def main():
 
     Steps:
     1. Create all tables
-    2. Import WASDE data from Robin
+    2. Import WASDE data from the data store
     3. Sync live data sources (USDA Market News, FRED)
     4. Verify data integrity
     5. Generate summary report
@@ -52,7 +52,7 @@ def main():
     print("[OK] Tables created successfully\n")
 
     # Import WASDE data
-    print("[3/5] Importing WASDE data from Robin...")
+    print("[3/5] Importing WASDE data from the data store...")
     wasde_importer = WASDEImporter()
     wasde_importer.set_database_manager(db_manager)
 
